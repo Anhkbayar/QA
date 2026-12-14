@@ -1,0 +1,107 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/anka/Codes/QA/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/anka/Codes/QA
+configfile: pyproject.toml
+collecting ... collected 40 items
+
+tests_ai_code_only/test_validators.py::test_is_valid_email_returns_true_for_regular_address PASSED [  2%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_returns_true_for_subdomain_address PASSED [  5%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_returns_true_for_local_part_with_dot_and_plus PASSED [  7%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_returns_false_when_at_sign_missing PASSED [ 10%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_returns_false_for_test_com_domain PASSED [ 12%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_raises_type_error_for_none FAILED [ 15%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_raises_type_error_for_integer FAILED [ 17%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_returns_false_for_empty_string PASSED [ 20%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_returns_false_for_whitespace_only_string PASSED [ 22%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_returns_true_for_single_at_sign FAILED [ 25%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_returns_false_for_bare_test_com_suffix PASSED [ 27%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_returns_true_when_test_com_is_not_the_ending PASSED [ 30%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_returns_true_for_domain_merely_ending_in_test_com PASSED [ 32%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_returns_true_for_subdomain_of_test_com PASSED [ 35%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_returns_true_for_uppercase_test_com_domain FAILED [ 37%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_returns_true_for_test_com_with_trailing_space PASSED [ 40%]
+tests_ai_code_only/test_validators.py::test_is_valid_email_returns_false_for_multiple_at_signs_ending_in_test_com PASSED [ 42%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_strong_for_letters_and_digits PASSED [ 45%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_strong_for_uppercase_letters_and_digits PASSED [ 47%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_strong_for_letters_digits_and_symbols PASSED [ 50%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_strong_for_cyrillic_letters_and_digits PASSED [ 52%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_medium_for_letters_only PASSED [ 55%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_medium_for_digits_only PASSED [ 57%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_medium_for_symbols_only PASSED [ 60%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_medium_for_digits_and_symbols_without_letters PASSED [ 62%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_medium_for_letters_and_symbols_without_digits PASSED [ 65%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_weak_for_short_password PASSED [ 67%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_weak_for_short_password_with_letter_and_digit PASSED [ 70%]
+tests_ai_code_only/test_validators.py::test_password_strength_raises_type_error_for_none PASSED [ 72%]
+tests_ai_code_only/test_validators.py::test_password_strength_raises_type_error_for_integer PASSED [ 75%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_weak_for_empty_string PASSED [ 77%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_weak_for_seven_chars_with_letters_and_digits PASSED [ 80%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_weak_for_seven_digits PASSED [ 82%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_strong_for_exactly_eight_chars_with_letters_and_digits PASSED [ 85%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_medium_for_exactly_eight_letters PASSED [ 87%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_medium_for_exactly_eight_digits PASSED [ 90%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_strong_for_nine_chars_with_letters_and_digits PASSED [ 92%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_strong_for_single_letter_and_single_digit_at_min_length PASSED [ 95%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_medium_for_eight_spaces PASSED [ 97%]
+tests_ai_code_only/test_validators.py::test_password_strength_returns_strong_for_very_long_password PASSED [100%]
+
+=================================== FAILURES ===================================
+________________ test_is_valid_email_raises_type_error_for_none ________________
+
+    def test_is_valid_email_raises_type_error_for_none():
+        with pytest.raises(TypeError):
+>           is_valid_email(None)
+
+tests_ai_code_only/test_validators.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+email = None
+
+    def is_valid_email(email):
+        # Дүрэм 1: '@' яг нэг.
+>       if email.count("@") != 1:
+           ^^^^^^^^^^^
+E       AttributeError: 'NoneType' object has no attribute 'count'
+
+validators.py:24: AttributeError
+______________ test_is_valid_email_raises_type_error_for_integer _______________
+
+    def test_is_valid_email_raises_type_error_for_integer():
+        with pytest.raises(TypeError):
+>           is_valid_email(12345)
+
+tests_ai_code_only/test_validators.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+email = 12345
+
+    def is_valid_email(email):
+        # Дүрэм 1: '@' яг нэг.
+>       if email.count("@") != 1:
+           ^^^^^^^^^^^
+E       AttributeError: 'int' object has no attribute 'count'
+
+validators.py:24: AttributeError
+_____________ test_is_valid_email_returns_true_for_single_at_sign ______________
+
+    def test_is_valid_email_returns_true_for_single_at_sign():
+>       assert is_valid_email("@") is True
+E       AssertionError: assert False is True
+E        +  where False = is_valid_email('@')
+
+tests_ai_code_only/test_validators.py:67: AssertionError
+________ test_is_valid_email_returns_true_for_uppercase_test_com_domain ________
+
+    def test_is_valid_email_returns_true_for_uppercase_test_com_domain():
+>       assert is_valid_email("user@TEST.COM") is True
+E       AssertionError: assert False is True
+E        +  where False = is_valid_email('user@TEST.COM')
+
+tests_ai_code_only/test_validators.py:92: AssertionError
+=========================== short test summary info ============================
+FAILED tests_ai_code_only/test_validators.py::test_is_valid_email_raises_type_error_for_none
+FAILED tests_ai_code_only/test_validators.py::test_is_valid_email_raises_type_error_for_integer
+FAILED tests_ai_code_only/test_validators.py::test_is_valid_email_returns_true_for_single_at_sign
+FAILED tests_ai_code_only/test_validators.py::test_is_valid_email_returns_true_for_uppercase_test_com_domain
+========================= 4 failed, 36 passed in 0.04s =========================
