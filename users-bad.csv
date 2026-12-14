@@ -1,0 +1,15 @@
+name,email,age,country,role
+Номин Эрдэнэ,nomin.e@example.com,1,Mongolia,admin
+Тэмүүлэн Ган,temuulen.g@example.com,119,Mongolia,editor
+Ариунаа Сүх,ariunaa.s@example.com,200,Japan,viewer
+Билгүүн Отгон,bilguun.example.com,34,Mongolia,viewer
+Сараа Даш,Saraa@example.org,27,Germany,editor
+,hooson.ner@example.com,41,Mongolia,viewer
+Мөнх Цэрэн,munkh.ts@example.com,0,Korea,admin
+Сарнай Бат,saraa@example.org,52,Mongolia,viewer
+Золбоо Ням,zolboo.n@example.com,abc,Mongolia,editor
+Туяа Пүрэв,tuya@example,38,France,viewer
+Энхжин Лхагва,enkhjin.l@example.com,45,  ,admin
+Баяр Жав,bayar.j@example.com,120,Mongolia,viewer
+Одгэрэл Дорж,odgerel.d@example.com,-5,Canada,editor
+Хулан Бямба,hulan@@example.com,29,Mongolia,viewer
